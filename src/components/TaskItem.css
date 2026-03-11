@@ -1,0 +1,147 @@
+.task-item {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  transition: background 0.2s;
+  cursor: default;
+  position: relative;
+}
+
+.task-item:hover {
+  background: #f5f7fa;
+}
+
+.task-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #c8d8f0;
+  color: #1a3a6b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.task-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.task-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a2e;
+  word-break: break-word;
+}
+
+.task-completed {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.task-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.status-dot-sm {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.task-description {
+  font-size: 11.5px;
+  color: #666;
+  margin: 4px 0 4px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.task-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-date {
+  font-size: 10.5px;
+  color: #aaa;
+}
+
+.task-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.action-btn:hover {
+  background: #e8edf5;
+}
+
+.action-btn:active {
+  transform: scale(0.9);
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+    max-height: 200px;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(30px);
+    max-height: 0;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+.task-item-enter {
+  animation: slideIn 0.3s ease forwards;
+}
+
+.task-item-exit {
+  animation: slideOut 0.3s ease forwards;
+  overflow: hidden;
+}
